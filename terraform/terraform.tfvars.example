@@ -1,0 +1,41 @@
+# AWS Region Configuration
+# Supported regions: us-east-1, us-west-2, ap-south-1, eu-west-1, etc.
+region = "ap-south-1"
+
+# EC2 Instance Configuration
+# ami_id: Ubuntu 24.04 LTS AMI ID for your region
+# Find AMI: https://cloud-images.ubuntu.com/locator/ec2/
+# instance_type: Minimum c5.xlarge (4 vCPU, 8GB RAM)
+ec2_config = {
+  ami_id                      = "ami-02b8269d5e85954ef"  # Ubuntu 24.04 LTS for ap-south-1
+  instance_type               = "c5.xlarge"
+  associate_public_ip_address = "true"
+}
+
+# EBS Volume Configuration
+# Minimum 50GB storage required for OLake deployment
+ebs_config = {
+  device_name           = "/dev/sda1"
+  volume_type           = "gp3"
+  volume_size           = "50"
+  delete_on_termination = "true"
+}
+
+# SSH Key Configuration
+# IMPORTANT: Replace with your actual key pair name and path
+# Create EC2 key pair: AWS Console > EC2 > Key Pairs > Create key pair
+private_key_config = {
+  key_name         = "your-key-pair-name"        # EC2 key pair name
+  private_key_path = "/path/to/your-key.pem"     # Local path to .pem file
+}
+
+# Helm Chart Configuration
+# Default values for OLake deployment
+helm_config = {
+  release_name     = "olake"
+  chart_name       = "olake"
+  chart_repository = "https://datazip-inc.github.io/olake-helm"
+  namespace        = "default"
+  timeout          = "600"
+  create_namespace = "true"
+}

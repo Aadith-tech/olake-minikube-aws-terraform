@@ -1,0 +1,18 @@
+olakeUI:
+  service:
+    type: ClusterIP
+    port: 80
+    targetPort: 8000
+
+  ingress:
+    enabled: true
+    className: nginx
+    annotations:
+      # Disable SSL redirect
+      nginx.ingress.kubernetes.io/ssl-redirect: "false"
+    hosts:
+      - host: ""
+        paths:
+          - path: /
+            pathType: Prefix
+    tls: []

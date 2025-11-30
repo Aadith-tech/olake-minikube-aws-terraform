@@ -1,0 +1,79 @@
+# Terraform files
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform lock file (optional - comment out if you want to commit it)
+.terraform.lock.hcl
+
+# SSH keys - NEVER commit these
+*.pem
+*.key
+*.ppk
+
+# Kubeconfig files
+kubeconfig
+**/kubeconfig
+**/kubeconfig.yaml
+.kube/
+
+# IDE and Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Environment files
+.env
+.env.local
+
+# Compressed files (except screenshots)
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# AWS credentials
+.aws/
+credentials
+
+# Don't ignore the screenshots folder
+!screenshots/
+!screenshots/*.png
+!screenshots/*.jpg
+
+# Don't ignore example files
+!*.example
+!terraform.tfvars.example
+
